@@ -24,7 +24,8 @@ empleabilidad-formacion-casen-chile/
 │   ├── 01_exploracion_bases.ipynb          ← qué años/variables hay disponibles y por qué
 │   ├── 02_clasificador_areas_estudio.ipynb ← construcción y validación del clasificador de texto
 │   ├── 03_empleabilidad_por_area.ipynb     ← tasa de empleabilidad por área, 2017-2024
-│   └── 04_ingresos_por_area.ipynb          ← ingreso relativo por área + mapa final
+│   ├── 04_ingresos_por_area.ipynb          ← ingreso relativo por área + mapa final
+│   └── 05_subareas_detalle.ipynb           ← mismo clasificador a nivel de 33 subáreas, con umbral mínimo de muestra
 ├── data/            ← datasets derivados (se regeneran ejecutando los notebooks)
 └── outputs/
     └── figures/     ← gráficos exportados en PNG
@@ -48,10 +49,17 @@ empleabilidad-formacion-casen-chile/
 
 ## Principales hallazgos
 
+**A nivel de área amplia (11 categorías, notebooks 03-04):**
 - **Ciencias Naturales/Matemáticas** es el área que más mejora en ambas dimensiones: empleabilidad (+1.8pp) e ingreso relativo (+25 puntos sobre el promedio nacional, de 111 a 136)
 - **Tecnología (TIC)** pierde empleabilidad (-2.8pp, la mayor caída) pese a ganar algo de ingreso relativo — matiza la narrativa de que "la tecnología es apuesta segura"
 - **Salud y Bienestar** retrocede en ingreso relativo (-9 puntos), aunque mantiene alta empleabilidad
 - **Educación** y **Servicios** son las áreas con menor ingreso relativo de forma consistente en los tres años (72-75 y 60-65 respectivamente, versus 100 = promedio nacional)
+
+**A nivel de subárea (33 categorías, notebook 05) — lo que el promedio del área amplia escondía:**
+- La caída de "Salud y Bienestar" es **casi enteramente Salud** (-9.4 puntos); Bienestar está prácticamente plano (-0.3)
+- **Derecho** colapsa -32 puntos de ingreso relativo (de 161 a 129) — invisible en "Administración y Derecho" porque Administración compensaba la caída en el promedio
+- **Veterinaria** también colapsa -32 puntos, oculto dentro de "Agricultura/Veterinaria" porque Agricultura mejoraba y tapaba la caída
+- De 33 subáreas oficiales, solo **20 tienen muestra suficiente** (≥100 casos en los tres años) para reportar con confianza — las demás quedan explícitamente excluidas en vez de mostrar porcentajes poco confiables
 
 ---
 
@@ -64,7 +72,7 @@ pip install -r requirements.txt
 # Descargar bases CASEN 2017, 2022 y 2024 (formato Stata) desde
 # observatorio.ministeriodesarrollosocial.gob.cl y colocarlas en ../CASEN/
 jupyter lab
-# Ejecutar en orden: 01 → 04
+# Ejecutar en orden: 01 → 05
 ```
 
 ---
