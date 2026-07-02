@@ -25,7 +25,8 @@ empleabilidad-formacion-casen-chile/
 │   ├── 02_clasificador_areas_estudio.ipynb ← construcción y validación del clasificador de texto
 │   ├── 03_empleabilidad_por_area.ipynb     ← tasa de empleabilidad por área, 2017-2024
 │   ├── 04_ingresos_por_area.ipynb          ← ingreso relativo por área + mapa final
-│   └── 05_subareas_detalle.ipynb           ← mismo clasificador a nivel de 33 subáreas, con umbral mínimo de muestra
+│   ├── 05_subareas_detalle.ipynb           ← mismo clasificador a nivel de 33 subáreas, con umbral mínimo de muestra
+│   └── 06_clusters_subareas.ipynb          ← K-means: ¿qué subáreas comparten perfil de empleabilidad/ingreso?
 ├── data/            ← datasets derivados (se regeneran ejecutando los notebooks)
 └── outputs/
     └── figures/     ← gráficos exportados en PNG
@@ -61,6 +62,10 @@ empleabilidad-formacion-casen-chile/
 - **Veterinaria** también colapsa -32 puntos, oculto dentro de "Agricultura/Veterinaria" porque Agricultura mejoraba y tapaba la caída
 - De 33 subáreas oficiales, solo **20 tienen muestra suficiente** (≥100 casos en los tres años) para reportar con confianza — las demás quedan explícitamente excluidas en vez de mostrar porcentajes poco confiables
 
+**Clustering de perfiles (notebook 06):**
+- El K óptimo por silhouette score (K=2) separa **Lenguajes y Veterinaria** —las dos subáreas en caída más fuerte— del resto, que es internamente bastante homogéneo
+- Una vista exploratoria con K=4 revela un cluster de **ingreso relativo bajo (índice ~73)** que junta subáreas de disciplinas sin relación temática: Artes, Bienestar, Educación, Servicios de Higiene y Salud Ocupacional, Servicios de Seguridad y Servicios personales — el perfil de mercado laboral no respeta las fronteras de "área de conocimiento"
+
 ---
 
 ## Cómo reproducir
@@ -72,14 +77,14 @@ pip install -r requirements.txt
 # Descargar bases CASEN 2017, 2022 y 2024 (formato Stata) desde
 # observatorio.ministeriodesarrollosocial.gob.cl y colocarlas en ../CASEN/
 jupyter lab
-# Ejecutar en orden: 01 → 05
+# Ejecutar en orden: 01 → 06
 ```
 
 ---
 
 ## Stack técnico
 
-**Python 3.11** · pandas · numpy · matplotlib · seaborn
+**Python 3.11** · pandas · numpy · matplotlib · seaborn · scikit-learn
 
 ---
 
