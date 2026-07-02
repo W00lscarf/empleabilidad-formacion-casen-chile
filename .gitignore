@@ -1,0 +1,16 @@
+# Datos derivados (se regeneran ejecutando los notebooks 01-02)
+data/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+.vscode/
