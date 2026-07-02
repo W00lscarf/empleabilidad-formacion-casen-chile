@@ -26,7 +26,8 @@ empleabilidad-formacion-casen-chile/
 │   ├── 03_empleabilidad_por_area.ipynb     ← tasa de empleabilidad por área, 2017-2024
 │   ├── 04_ingresos_por_area.ipynb          ← ingreso relativo por área + mapa final
 │   ├── 05_subareas_detalle.ipynb           ← mismo clasificador a nivel de 33 subáreas, con umbral mínimo de muestra
-│   └── 06_clusters_subareas.ipynb          ← K-means: ¿qué subáreas comparten perfil de empleabilidad/ingreso?
+│   ├── 06_clusters_subareas.ipynb          ← K-means: ¿qué subáreas comparten perfil de empleabilidad/ingreso?
+│   └── 07_tendencia_temporal.ipynb         ← trayectoria completa 2017-2022-2024, no solo el cambio neto
 ├── data/            ← datasets derivados (se regeneran ejecutando los notebooks)
 └── outputs/
     └── figures/     ← gráficos exportados en PNG
@@ -66,6 +67,12 @@ empleabilidad-formacion-casen-chile/
 - El K óptimo por silhouette score (K=2) separa **Lenguajes y Veterinaria** —las dos subáreas en caída más fuerte— del resto, que es internamente bastante homogéneo
 - Una vista exploratoria con K=4 revela un cluster de **ingreso relativo bajo (índice ~73)** que junta subáreas de disciplinas sin relación temática: Artes, Bienestar, Educación, Servicios de Higiene y Salud Ocupacional, Servicios de Seguridad y Servicios personales — el perfil de mercado laboral no respeta las fronteras de "área de conocimiento"
 
+**Trayectoria temporal, no solo cambio neto (notebook 07):**
+- El cambio 2017→2024 esconde reversiones: casi todas las áreas tuvieron una trayectoria en forma de "subió y cayó" o "cayó y se recuperó", no una línea recta
+- **Matiz importante:** "Ciencias Naturales/Matemáticas", presentada en los notebooks 03-04 como el área que más mejora, en realidad tuvo su **pico de empleabilidad en 2022 y viene cayendo desde entonces** (-1.18 pp/año en el período post-pandemia) — el ingreso relativo sí sigue subiendo de forma sostenida en ambos períodos
+- **Tecnología (TIC)** muestra una divergencia clara: empleabilidad en **declive sostenido** en ambos períodos, pero ingreso relativo en **mejora sostenida** — cada vez emplea a menos personas relativamente, pero paga cada vez mejor a quienes emplea
+- Separar el período 2017-2022 (5 años, incluye pandemia) del período 2022-2024 (2 años, post-pandemia) es clave: varias áreas que caían durante la pandemia se recuperaron después (ej. Educación, Servicios), y otras que mejoraban durante la pandemia se han desacelerado después
+
 ---
 
 ## Cómo reproducir
@@ -77,7 +84,7 @@ pip install -r requirements.txt
 # Descargar bases CASEN 2017, 2022 y 2024 (formato Stata) desde
 # observatorio.ministeriodesarrollosocial.gob.cl y colocarlas en ../CASEN/
 jupyter lab
-# Ejecutar en orden: 01 → 06
+# Ejecutar en orden: 01 → 07
 ```
 
 ---
